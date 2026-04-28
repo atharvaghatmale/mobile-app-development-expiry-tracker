@@ -9,7 +9,7 @@ class DatabaseService {
   factory DatabaseService() => _instance;
   DatabaseService._internal();
 
-  Database? _database;
+  Database? _database; // it stores database instance that can be nullable
 
   /// Initialize the database
   Future<Database> get database async {
