@@ -1,3 +1,5 @@
+//this file initalizes all the services used in the system
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'theme_service.dart';
@@ -51,7 +53,10 @@ class SimpleServiceManager {
       await AIExtractionService.initialize();
       LoggerService.success('SERVICE_MANAGER', 'AI service initialized');
     } catch (e) {
-      LoggerService.warning('SERVICE_MANAGER', 'AI service init failed (non-fatal): $e');
+      LoggerService.warning(
+        'SERVICE_MANAGER',
+        'AI service init failed (non-fatal): $e',
+      );
     }
 
     // Biometric — required for auth, but don't crash if unavailable
@@ -59,7 +64,10 @@ class SimpleServiceManager {
       await BiometricService().initialize();
       LoggerService.success('SERVICE_MANAGER', 'Biometric service initialized');
     } catch (e) {
-      LoggerService.warning('SERVICE_MANAGER', 'Biometric init failed (non-fatal): $e');
+      LoggerService.warning(
+        'SERVICE_MANAGER',
+        'Biometric init failed (non-fatal): $e',
+      );
     }
 
     _isInitialized = true;

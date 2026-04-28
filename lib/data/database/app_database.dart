@@ -10,8 +10,6 @@ import 'package:path_provider/path_provider.dart';
 
 import 'package:path/path.dart' as p;
 
-
-
 import 'tables/products_table.dart';
 
 import 'tables/inventory_table.dart';
@@ -20,63 +18,31 @@ import 'tables/medicines_table.dart';
 
 import '../../models/product_info.dart';
 
-
-
 part 'app_database.g.dart';
 
-
-
-@DriftDatabase(
-
-  tables: [
-
-    Products,
-
-    Inventory,
-
-    Medicines,
-
-  ],
-
-)
-
+@DriftDatabase(tables: [Products, Inventory, Medicines])
 class AppDatabase extends _$AppDatabase {
-
-  AppDatabase() : super(_openConnection());
-
-
+  AppDatabase() : super(_openConnection()); //sets a database connection.
 
   @override
-
   int get schemaVersion => 3;
 
-
-
   @override
-
   MigrationStrategy get migration {
-
     return MigrationStrategy(
-
       onCreate: (m) async {
-
         await m.createAll();
-
       },
 
       onUpgrade: (m, from, to) async {
-
         if (from < 2) {
-
           await m.createTable(medicines);
-
         }
 
         if (from < 3) {
-
           // Add new columns to Medicines table
 
-          // Note: Drift migration uses GeneratedColumn for addColumn. 
+          // Note: Drift migration uses GeneratedColumn for addColumn.
 
           // If the build runner hasn't run, these might show errors, but will be fixed after generation.
 
@@ -93,114 +59,80 @@ class AppDatabase extends _$AppDatabase {
           await m.addColumn(medicines, medicines.createdAt);
 
           await m.addColumn(medicines, medicines.updatedAt);
-
         }
-
       },
-
     );
-
   }
-
-
 
   // Add methods for accessing all items
 
   Future<List<ProductInfo>> getAllItems() async {
-
     final productsData = await (select(products)..get()).get();
 
     final medicinesData = await (select(medicines)..get()).get();
 
-    
-
     final List<ProductInfo> allItems = [];
 
-    
-
     for (final product in productsData) {
+      allItems.add(
+        ProductInfo(
+          name: product.name,
 
-      allItems.add(ProductInfo(
+          brand: product.brand,
 
-        name: product.name,
+          category: product.category,
 
-        brand: product.brand,
+          quantity: product.quantity,
 
-        category: product.category,
+          ingredients: product.ingredients,
 
-        quantity: product.quantity,
+          expiryDate: product.expiryDate,
 
-        ingredients: product.ingredients,
+          mfgDate: product.manufacturingDate,
 
-        expiryDate: product.expiryDate,
+          createdAt: product.createdAt,
 
-        mfgDate: product.manufacturingDate,
-
-        createdAt: product.createdAt,
-
-        source: 'database',
-
-      ));
-
+          source: 'database',
+        ),
+      );
     }
-
-    
 
     for (final medicine in medicinesData) {
+      allItems.add(
+        ProductInfo(
+          name: medicine.name,
 
-      allItems.add(ProductInfo(
+          brand: medicine.brand,
 
-        name: medicine.name,
+          category: 'medicine',
 
-        brand: medicine.brand,
+          dosage: medicine.dosage,
 
-        category: 'medicine',
+          expiryDate: medicine.expiryDate,
 
-        dosage: medicine.dosage,
+          createdAt: medicine.createdAt,
 
-        expiryDate: medicine.expiryDate,
-
-        createdAt: medicine.createdAt,
-
-        source: 'database',
-
-      ));
-
+          source: 'database',
+        ),
+      );
     }
 
-    
-
     return allItems;
-
   }
-
-
 
   Stream<List<ProductInfo>> get allItemsStream {
-
     return Stream.periodic(Duration(seconds: 1)).asyncMap((_) async {
-
       return await getAllItems();
-
     });
-
   }
-
 }
 
-
-
 LazyDatabase _openConnection() {
-
   return LazyDatabase(() async {
-
     final dbFolder = await getApplicationDocumentsDirectory();
 
     final file = File(p.join(dbFolder.path, 'expiry_tracker.db'));
 
     return NativeDatabase(file);
-
   });
-
 }
-
