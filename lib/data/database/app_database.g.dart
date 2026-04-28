@@ -30,17 +30,6 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _barcodeMeta = const VerificationMeta(
-    'barcode',
-  );
-  @override
-  late final GeneratedColumn<String> barcode = GeneratedColumn<String>(
-    'barcode',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
   static const VerificationMeta _brandMeta = const VerificationMeta('brand');
   @override
   late final GeneratedColumn<String> brand = GeneratedColumn<String>(
@@ -50,6 +39,82 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _quantityMeta = const VerificationMeta(
+    'quantity',
+  );
+  @override
+  late final GeneratedColumn<String> quantity = GeneratedColumn<String>(
+    'quantity',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ingredientsMeta = const VerificationMeta(
+    'ingredients',
+  );
+  @override
+  late final GeneratedColumn<String> ingredients = GeneratedColumn<String>(
+    'ingredients',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _imagePathMeta = const VerificationMeta(
+    'imagePath',
+  );
+  @override
+  late final GeneratedColumn<String> imagePath = GeneratedColumn<String>(
+    'image_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _expiryDateMeta = const VerificationMeta(
+    'expiryDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> expiryDate = GeneratedColumn<DateTime>(
+    'expiry_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _manufacturingDateMeta = const VerificationMeta(
+    'manufacturingDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> manufacturingDate =
+      GeneratedColumn<DateTime>(
+        'manufacturing_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -63,7 +128,19 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     defaultValue: currentDateAndTime,
   );
   @override
-  List<GeneratedColumn> get $columns => [id, name, barcode, brand, createdAt];
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    brand,
+    category,
+    quantity,
+    ingredients,
+    notes,
+    imagePath,
+    expiryDate,
+    manufacturingDate,
+    createdAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -87,16 +164,58 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
-    if (data.containsKey('barcode')) {
-      context.handle(
-        _barcodeMeta,
-        barcode.isAcceptableOrUnknown(data['barcode']!, _barcodeMeta),
-      );
-    }
     if (data.containsKey('brand')) {
       context.handle(
         _brandMeta,
         brand.isAcceptableOrUnknown(data['brand']!, _brandMeta),
+      );
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(
+        _quantityMeta,
+        quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta),
+      );
+    }
+    if (data.containsKey('ingredients')) {
+      context.handle(
+        _ingredientsMeta,
+        ingredients.isAcceptableOrUnknown(
+          data['ingredients']!,
+          _ingredientsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('image_path')) {
+      context.handle(
+        _imagePathMeta,
+        imagePath.isAcceptableOrUnknown(data['image_path']!, _imagePathMeta),
+      );
+    }
+    if (data.containsKey('expiry_date')) {
+      context.handle(
+        _expiryDateMeta,
+        expiryDate.isAcceptableOrUnknown(data['expiry_date']!, _expiryDateMeta),
+      );
+    }
+    if (data.containsKey('manufacturing_date')) {
+      context.handle(
+        _manufacturingDateMeta,
+        manufacturingDate.isAcceptableOrUnknown(
+          data['manufacturing_date']!,
+          _manufacturingDateMeta,
+        ),
       );
     }
     if (data.containsKey('created_at')) {
@@ -122,13 +241,37 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         DriftSqlType.string,
         data['${effectivePrefix}name'],
       )!,
-      barcode: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}barcode'],
-      ),
       brand: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}brand'],
+      ),
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      ),
+      quantity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quantity'],
+      ),
+      ingredients: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ingredients'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      imagePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}image_path'],
+      ),
+      expiryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expiry_date'],
+      ),
+      manufacturingDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}manufacturing_date'],
       ),
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
@@ -146,14 +289,26 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
 class Product extends DataClass implements Insertable<Product> {
   final int id;
   final String name;
-  final String? barcode;
   final String? brand;
+  final String? category;
+  final String? quantity;
+  final String? ingredients;
+  final String? notes;
+  final String? imagePath;
+  final DateTime? expiryDate;
+  final DateTime? manufacturingDate;
   final DateTime createdAt;
   const Product({
     required this.id,
     required this.name,
-    this.barcode,
     this.brand,
+    this.category,
+    this.quantity,
+    this.ingredients,
+    this.notes,
+    this.imagePath,
+    this.expiryDate,
+    this.manufacturingDate,
     required this.createdAt,
   });
   @override
@@ -161,11 +316,29 @@ class Product extends DataClass implements Insertable<Product> {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['name'] = Variable<String>(name);
-    if (!nullToAbsent || barcode != null) {
-      map['barcode'] = Variable<String>(barcode);
-    }
     if (!nullToAbsent || brand != null) {
       map['brand'] = Variable<String>(brand);
+    }
+    if (!nullToAbsent || category != null) {
+      map['category'] = Variable<String>(category);
+    }
+    if (!nullToAbsent || quantity != null) {
+      map['quantity'] = Variable<String>(quantity);
+    }
+    if (!nullToAbsent || ingredients != null) {
+      map['ingredients'] = Variable<String>(ingredients);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || imagePath != null) {
+      map['image_path'] = Variable<String>(imagePath);
+    }
+    if (!nullToAbsent || expiryDate != null) {
+      map['expiry_date'] = Variable<DateTime>(expiryDate);
+    }
+    if (!nullToAbsent || manufacturingDate != null) {
+      map['manufacturing_date'] = Variable<DateTime>(manufacturingDate);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
     return map;
@@ -175,12 +348,30 @@ class Product extends DataClass implements Insertable<Product> {
     return ProductsCompanion(
       id: Value(id),
       name: Value(name),
-      barcode: barcode == null && nullToAbsent
-          ? const Value.absent()
-          : Value(barcode),
       brand: brand == null && nullToAbsent
           ? const Value.absent()
           : Value(brand),
+      category: category == null && nullToAbsent
+          ? const Value.absent()
+          : Value(category),
+      quantity: quantity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quantity),
+      ingredients: ingredients == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ingredients),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      imagePath: imagePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(imagePath),
+      expiryDate: expiryDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expiryDate),
+      manufacturingDate: manufacturingDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(manufacturingDate),
       createdAt: Value(createdAt),
     );
   }
@@ -193,8 +384,16 @@ class Product extends DataClass implements Insertable<Product> {
     return Product(
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
-      barcode: serializer.fromJson<String?>(json['barcode']),
       brand: serializer.fromJson<String?>(json['brand']),
+      category: serializer.fromJson<String?>(json['category']),
+      quantity: serializer.fromJson<String?>(json['quantity']),
+      ingredients: serializer.fromJson<String?>(json['ingredients']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      imagePath: serializer.fromJson<String?>(json['imagePath']),
+      expiryDate: serializer.fromJson<DateTime?>(json['expiryDate']),
+      manufacturingDate: serializer.fromJson<DateTime?>(
+        json['manufacturingDate'],
+      ),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
   }
@@ -204,8 +403,14 @@ class Product extends DataClass implements Insertable<Product> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'name': serializer.toJson<String>(name),
-      'barcode': serializer.toJson<String?>(barcode),
       'brand': serializer.toJson<String?>(brand),
+      'category': serializer.toJson<String?>(category),
+      'quantity': serializer.toJson<String?>(quantity),
+      'ingredients': serializer.toJson<String?>(ingredients),
+      'notes': serializer.toJson<String?>(notes),
+      'imagePath': serializer.toJson<String?>(imagePath),
+      'expiryDate': serializer.toJson<DateTime?>(expiryDate),
+      'manufacturingDate': serializer.toJson<DateTime?>(manufacturingDate),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
   }
@@ -213,22 +418,48 @@ class Product extends DataClass implements Insertable<Product> {
   Product copyWith({
     int? id,
     String? name,
-    Value<String?> barcode = const Value.absent(),
     Value<String?> brand = const Value.absent(),
+    Value<String?> category = const Value.absent(),
+    Value<String?> quantity = const Value.absent(),
+    Value<String?> ingredients = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    Value<String?> imagePath = const Value.absent(),
+    Value<DateTime?> expiryDate = const Value.absent(),
+    Value<DateTime?> manufacturingDate = const Value.absent(),
     DateTime? createdAt,
   }) => Product(
     id: id ?? this.id,
     name: name ?? this.name,
-    barcode: barcode.present ? barcode.value : this.barcode,
     brand: brand.present ? brand.value : this.brand,
+    category: category.present ? category.value : this.category,
+    quantity: quantity.present ? quantity.value : this.quantity,
+    ingredients: ingredients.present ? ingredients.value : this.ingredients,
+    notes: notes.present ? notes.value : this.notes,
+    imagePath: imagePath.present ? imagePath.value : this.imagePath,
+    expiryDate: expiryDate.present ? expiryDate.value : this.expiryDate,
+    manufacturingDate: manufacturingDate.present
+        ? manufacturingDate.value
+        : this.manufacturingDate,
     createdAt: createdAt ?? this.createdAt,
   );
   Product copyWithCompanion(ProductsCompanion data) {
     return Product(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
-      barcode: data.barcode.present ? data.barcode.value : this.barcode,
       brand: data.brand.present ? data.brand.value : this.brand,
+      category: data.category.present ? data.category.value : this.category,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+      ingredients: data.ingredients.present
+          ? data.ingredients.value
+          : this.ingredients,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      imagePath: data.imagePath.present ? data.imagePath.value : this.imagePath,
+      expiryDate: data.expiryDate.present
+          ? data.expiryDate.value
+          : this.expiryDate,
+      manufacturingDate: data.manufacturingDate.present
+          ? data.manufacturingDate.value
+          : this.manufacturingDate,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -238,58 +469,112 @@ class Product extends DataClass implements Insertable<Product> {
     return (StringBuffer('Product(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('barcode: $barcode, ')
           ..write('brand: $brand, ')
+          ..write('category: $category, ')
+          ..write('quantity: $quantity, ')
+          ..write('ingredients: $ingredients, ')
+          ..write('notes: $notes, ')
+          ..write('imagePath: $imagePath, ')
+          ..write('expiryDate: $expiryDate, ')
+          ..write('manufacturingDate: $manufacturingDate, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, barcode, brand, createdAt);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    brand,
+    category,
+    quantity,
+    ingredients,
+    notes,
+    imagePath,
+    expiryDate,
+    manufacturingDate,
+    createdAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Product &&
           other.id == this.id &&
           other.name == this.name &&
-          other.barcode == this.barcode &&
           other.brand == this.brand &&
+          other.category == this.category &&
+          other.quantity == this.quantity &&
+          other.ingredients == this.ingredients &&
+          other.notes == this.notes &&
+          other.imagePath == this.imagePath &&
+          other.expiryDate == this.expiryDate &&
+          other.manufacturingDate == this.manufacturingDate &&
           other.createdAt == this.createdAt);
 }
 
 class ProductsCompanion extends UpdateCompanion<Product> {
   final Value<int> id;
   final Value<String> name;
-  final Value<String?> barcode;
   final Value<String?> brand;
+  final Value<String?> category;
+  final Value<String?> quantity;
+  final Value<String?> ingredients;
+  final Value<String?> notes;
+  final Value<String?> imagePath;
+  final Value<DateTime?> expiryDate;
+  final Value<DateTime?> manufacturingDate;
   final Value<DateTime> createdAt;
   const ProductsCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
-    this.barcode = const Value.absent(),
     this.brand = const Value.absent(),
+    this.category = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.ingredients = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.imagePath = const Value.absent(),
+    this.expiryDate = const Value.absent(),
+    this.manufacturingDate = const Value.absent(),
     this.createdAt = const Value.absent(),
   });
   ProductsCompanion.insert({
     this.id = const Value.absent(),
     required String name,
-    this.barcode = const Value.absent(),
     this.brand = const Value.absent(),
+    this.category = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.ingredients = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.imagePath = const Value.absent(),
+    this.expiryDate = const Value.absent(),
+    this.manufacturingDate = const Value.absent(),
     this.createdAt = const Value.absent(),
   }) : name = Value(name);
   static Insertable<Product> custom({
     Expression<int>? id,
     Expression<String>? name,
-    Expression<String>? barcode,
     Expression<String>? brand,
+    Expression<String>? category,
+    Expression<String>? quantity,
+    Expression<String>? ingredients,
+    Expression<String>? notes,
+    Expression<String>? imagePath,
+    Expression<DateTime>? expiryDate,
+    Expression<DateTime>? manufacturingDate,
     Expression<DateTime>? createdAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
-      if (barcode != null) 'barcode': barcode,
       if (brand != null) 'brand': brand,
+      if (category != null) 'category': category,
+      if (quantity != null) 'quantity': quantity,
+      if (ingredients != null) 'ingredients': ingredients,
+      if (notes != null) 'notes': notes,
+      if (imagePath != null) 'image_path': imagePath,
+      if (expiryDate != null) 'expiry_date': expiryDate,
+      if (manufacturingDate != null) 'manufacturing_date': manufacturingDate,
       if (createdAt != null) 'created_at': createdAt,
     });
   }
@@ -297,15 +582,27 @@ class ProductsCompanion extends UpdateCompanion<Product> {
   ProductsCompanion copyWith({
     Value<int>? id,
     Value<String>? name,
-    Value<String?>? barcode,
     Value<String?>? brand,
+    Value<String?>? category,
+    Value<String?>? quantity,
+    Value<String?>? ingredients,
+    Value<String?>? notes,
+    Value<String?>? imagePath,
+    Value<DateTime?>? expiryDate,
+    Value<DateTime?>? manufacturingDate,
     Value<DateTime>? createdAt,
   }) {
     return ProductsCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
-      barcode: barcode ?? this.barcode,
       brand: brand ?? this.brand,
+      category: category ?? this.category,
+      quantity: quantity ?? this.quantity,
+      ingredients: ingredients ?? this.ingredients,
+      notes: notes ?? this.notes,
+      imagePath: imagePath ?? this.imagePath,
+      expiryDate: expiryDate ?? this.expiryDate,
+      manufacturingDate: manufacturingDate ?? this.manufacturingDate,
       createdAt: createdAt ?? this.createdAt,
     );
   }
@@ -319,11 +616,29 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     if (name.present) {
       map['name'] = Variable<String>(name.value);
     }
-    if (barcode.present) {
-      map['barcode'] = Variable<String>(barcode.value);
-    }
     if (brand.present) {
       map['brand'] = Variable<String>(brand.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<String>(quantity.value);
+    }
+    if (ingredients.present) {
+      map['ingredients'] = Variable<String>(ingredients.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (imagePath.present) {
+      map['image_path'] = Variable<String>(imagePath.value);
+    }
+    if (expiryDate.present) {
+      map['expiry_date'] = Variable<DateTime>(expiryDate.value);
+    }
+    if (manufacturingDate.present) {
+      map['manufacturing_date'] = Variable<DateTime>(manufacturingDate.value);
     }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
@@ -336,8 +651,14 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     return (StringBuffer('ProductsCompanion(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('barcode: $barcode, ')
           ..write('brand: $brand, ')
+          ..write('category: $category, ')
+          ..write('quantity: $quantity, ')
+          ..write('ingredients: $ingredients, ')
+          ..write('notes: $notes, ')
+          ..write('imagePath: $imagePath, ')
+          ..write('expiryDate: $expiryDate, ')
+          ..write('manufacturingDate: $manufacturingDate, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -726,12 +1047,12 @@ class $MedicinesTable extends Medicines
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _purposeMeta = const VerificationMeta(
-    'purpose',
+  static const VerificationMeta _symptomsMeta = const VerificationMeta(
+    'symptoms',
   );
   @override
-  late final GeneratedColumn<String> purpose = GeneratedColumn<String>(
-    'purpose',
+  late final GeneratedColumn<String> symptoms = GeneratedColumn<String>(
+    'symptoms',
     aliasedName,
     true,
     type: DriftSqlType.string,
@@ -757,26 +1078,6 @@ class $MedicinesTable extends Medicines
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
-  @override
-  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
-    'notes',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _expiryDateMeta = const VerificationMeta(
-    'expiryDate',
-  );
-  @override
-  late final GeneratedColumn<DateTime> expiryDate = GeneratedColumn<DateTime>(
-    'expiry_date',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
-  );
   static const VerificationMeta _prescriptionImageMeta = const VerificationMeta(
     'prescriptionImage',
   );
@@ -789,16 +1090,106 @@ class $MedicinesTable extends Medicines
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _expiryDateMeta = const VerificationMeta(
+    'expiryDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> expiryDate = GeneratedColumn<DateTime>(
+    'expiry_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _brandMeta = const VerificationMeta('brand');
+  @override
+  late final GeneratedColumn<String> brand = GeneratedColumn<String>(
+    'brand',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _mrpMeta = const VerificationMeta('mrp');
+  @override
+  late final GeneratedColumn<String> mrp = GeneratedColumn<String>(
+    'mrp',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _batchMeta = const VerificationMeta('batch');
+  @override
+  late final GeneratedColumn<String> batch = GeneratedColumn<String>(
+    'batch',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _manufacturerMeta = const VerificationMeta(
+    'manufacturer',
+  );
+  @override
+  late final GeneratedColumn<String> manufacturer = GeneratedColumn<String>(
+    'manufacturer',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _extraDataMeta = const VerificationMeta(
+    'extraData',
+  );
+  @override
+  late final GeneratedColumn<String> extraData = GeneratedColumn<String>(
+    'extra_data',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
     name,
-    purpose,
+    symptoms,
     dosage,
     doctorName,
-    notes,
-    expiryDate,
     prescriptionImage,
+    expiryDate,
+    brand,
+    mrp,
+    batch,
+    manufacturer,
+    extraData,
+    createdAt,
+    updatedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -823,10 +1214,10 @@ class $MedicinesTable extends Medicines
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
-    if (data.containsKey('purpose')) {
+    if (data.containsKey('symptoms')) {
       context.handle(
-        _purposeMeta,
-        purpose.isAcceptableOrUnknown(data['purpose']!, _purposeMeta),
+        _symptomsMeta,
+        symptoms.isAcceptableOrUnknown(data['symptoms']!, _symptomsMeta),
       );
     }
     if (data.containsKey('dosage')) {
@@ -841,20 +1232,6 @@ class $MedicinesTable extends Medicines
         doctorName.isAcceptableOrUnknown(data['doctor_name']!, _doctorNameMeta),
       );
     }
-    if (data.containsKey('notes')) {
-      context.handle(
-        _notesMeta,
-        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
-      );
-    }
-    if (data.containsKey('expiry_date')) {
-      context.handle(
-        _expiryDateMeta,
-        expiryDate.isAcceptableOrUnknown(data['expiry_date']!, _expiryDateMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_expiryDateMeta);
-    }
     if (data.containsKey('prescription_image')) {
       context.handle(
         _prescriptionImageMeta,
@@ -862,6 +1239,57 @@ class $MedicinesTable extends Medicines
           data['prescription_image']!,
           _prescriptionImageMeta,
         ),
+      );
+    }
+    if (data.containsKey('expiry_date')) {
+      context.handle(
+        _expiryDateMeta,
+        expiryDate.isAcceptableOrUnknown(data['expiry_date']!, _expiryDateMeta),
+      );
+    }
+    if (data.containsKey('brand')) {
+      context.handle(
+        _brandMeta,
+        brand.isAcceptableOrUnknown(data['brand']!, _brandMeta),
+      );
+    }
+    if (data.containsKey('mrp')) {
+      context.handle(
+        _mrpMeta,
+        mrp.isAcceptableOrUnknown(data['mrp']!, _mrpMeta),
+      );
+    }
+    if (data.containsKey('batch')) {
+      context.handle(
+        _batchMeta,
+        batch.isAcceptableOrUnknown(data['batch']!, _batchMeta),
+      );
+    }
+    if (data.containsKey('manufacturer')) {
+      context.handle(
+        _manufacturerMeta,
+        manufacturer.isAcceptableOrUnknown(
+          data['manufacturer']!,
+          _manufacturerMeta,
+        ),
+      );
+    }
+    if (data.containsKey('extra_data')) {
+      context.handle(
+        _extraDataMeta,
+        extraData.isAcceptableOrUnknown(data['extra_data']!, _extraDataMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
       );
     }
     return context;
@@ -881,9 +1309,9 @@ class $MedicinesTable extends Medicines
         DriftSqlType.string,
         data['${effectivePrefix}name'],
       )!,
-      purpose: attachedDatabase.typeMapping.read(
+      symptoms: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}purpose'],
+        data['${effectivePrefix}symptoms'],
       ),
       dosage: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -893,18 +1321,42 @@ class $MedicinesTable extends Medicines
         DriftSqlType.string,
         data['${effectivePrefix}doctor_name'],
       ),
-      notes: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}notes'],
-      ),
-      expiryDate: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}expiry_date'],
-      )!,
       prescriptionImage: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}prescription_image'],
       ),
+      expiryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expiry_date'],
+      ),
+      brand: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}brand'],
+      ),
+      mrp: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mrp'],
+      ),
+      batch: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}batch'],
+      ),
+      manufacturer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}manufacturer'],
+      ),
+      extraData: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}extra_data'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
     );
   }
 
@@ -917,29 +1369,41 @@ class $MedicinesTable extends Medicines
 class Medicine extends DataClass implements Insertable<Medicine> {
   final int id;
   final String name;
-  final String? purpose;
+  final String? symptoms;
   final String? dosage;
   final String? doctorName;
-  final String? notes;
-  final DateTime expiryDate;
   final String? prescriptionImage;
+  final DateTime? expiryDate;
+  final String? brand;
+  final String? mrp;
+  final String? batch;
+  final String? manufacturer;
+  final String? extraData;
+  final DateTime createdAt;
+  final DateTime updatedAt;
   const Medicine({
     required this.id,
     required this.name,
-    this.purpose,
+    this.symptoms,
     this.dosage,
     this.doctorName,
-    this.notes,
-    required this.expiryDate,
     this.prescriptionImage,
+    this.expiryDate,
+    this.brand,
+    this.mrp,
+    this.batch,
+    this.manufacturer,
+    this.extraData,
+    required this.createdAt,
+    required this.updatedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['name'] = Variable<String>(name);
-    if (!nullToAbsent || purpose != null) {
-      map['purpose'] = Variable<String>(purpose);
+    if (!nullToAbsent || symptoms != null) {
+      map['symptoms'] = Variable<String>(symptoms);
     }
     if (!nullToAbsent || dosage != null) {
       map['dosage'] = Variable<String>(dosage);
@@ -947,13 +1411,29 @@ class Medicine extends DataClass implements Insertable<Medicine> {
     if (!nullToAbsent || doctorName != null) {
       map['doctor_name'] = Variable<String>(doctorName);
     }
-    if (!nullToAbsent || notes != null) {
-      map['notes'] = Variable<String>(notes);
-    }
-    map['expiry_date'] = Variable<DateTime>(expiryDate);
     if (!nullToAbsent || prescriptionImage != null) {
       map['prescription_image'] = Variable<String>(prescriptionImage);
     }
+    if (!nullToAbsent || expiryDate != null) {
+      map['expiry_date'] = Variable<DateTime>(expiryDate);
+    }
+    if (!nullToAbsent || brand != null) {
+      map['brand'] = Variable<String>(brand);
+    }
+    if (!nullToAbsent || mrp != null) {
+      map['mrp'] = Variable<String>(mrp);
+    }
+    if (!nullToAbsent || batch != null) {
+      map['batch'] = Variable<String>(batch);
+    }
+    if (!nullToAbsent || manufacturer != null) {
+      map['manufacturer'] = Variable<String>(manufacturer);
+    }
+    if (!nullToAbsent || extraData != null) {
+      map['extra_data'] = Variable<String>(extraData);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
 
@@ -961,22 +1441,36 @@ class Medicine extends DataClass implements Insertable<Medicine> {
     return MedicinesCompanion(
       id: Value(id),
       name: Value(name),
-      purpose: purpose == null && nullToAbsent
+      symptoms: symptoms == null && nullToAbsent
           ? const Value.absent()
-          : Value(purpose),
+          : Value(symptoms),
       dosage: dosage == null && nullToAbsent
           ? const Value.absent()
           : Value(dosage),
       doctorName: doctorName == null && nullToAbsent
           ? const Value.absent()
           : Value(doctorName),
-      notes: notes == null && nullToAbsent
-          ? const Value.absent()
-          : Value(notes),
-      expiryDate: Value(expiryDate),
       prescriptionImage: prescriptionImage == null && nullToAbsent
           ? const Value.absent()
           : Value(prescriptionImage),
+      expiryDate: expiryDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expiryDate),
+      brand: brand == null && nullToAbsent
+          ? const Value.absent()
+          : Value(brand),
+      mrp: mrp == null && nullToAbsent ? const Value.absent() : Value(mrp),
+      batch: batch == null && nullToAbsent
+          ? const Value.absent()
+          : Value(batch),
+      manufacturer: manufacturer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(manufacturer),
+      extraData: extraData == null && nullToAbsent
+          ? const Value.absent()
+          : Value(extraData),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
     );
   }
 
@@ -988,14 +1482,20 @@ class Medicine extends DataClass implements Insertable<Medicine> {
     return Medicine(
       id: serializer.fromJson<int>(json['id']),
       name: serializer.fromJson<String>(json['name']),
-      purpose: serializer.fromJson<String?>(json['purpose']),
+      symptoms: serializer.fromJson<String?>(json['symptoms']),
       dosage: serializer.fromJson<String?>(json['dosage']),
       doctorName: serializer.fromJson<String?>(json['doctorName']),
-      notes: serializer.fromJson<String?>(json['notes']),
-      expiryDate: serializer.fromJson<DateTime>(json['expiryDate']),
       prescriptionImage: serializer.fromJson<String?>(
         json['prescriptionImage'],
       ),
+      expiryDate: serializer.fromJson<DateTime?>(json['expiryDate']),
+      brand: serializer.fromJson<String?>(json['brand']),
+      mrp: serializer.fromJson<String?>(json['mrp']),
+      batch: serializer.fromJson<String?>(json['batch']),
+      manufacturer: serializer.fromJson<String?>(json['manufacturer']),
+      extraData: serializer.fromJson<String?>(json['extraData']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
   @override
@@ -1004,52 +1504,78 @@ class Medicine extends DataClass implements Insertable<Medicine> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'name': serializer.toJson<String>(name),
-      'purpose': serializer.toJson<String?>(purpose),
+      'symptoms': serializer.toJson<String?>(symptoms),
       'dosage': serializer.toJson<String?>(dosage),
       'doctorName': serializer.toJson<String?>(doctorName),
-      'notes': serializer.toJson<String?>(notes),
-      'expiryDate': serializer.toJson<DateTime>(expiryDate),
       'prescriptionImage': serializer.toJson<String?>(prescriptionImage),
+      'expiryDate': serializer.toJson<DateTime?>(expiryDate),
+      'brand': serializer.toJson<String?>(brand),
+      'mrp': serializer.toJson<String?>(mrp),
+      'batch': serializer.toJson<String?>(batch),
+      'manufacturer': serializer.toJson<String?>(manufacturer),
+      'extraData': serializer.toJson<String?>(extraData),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
 
   Medicine copyWith({
     int? id,
     String? name,
-    Value<String?> purpose = const Value.absent(),
+    Value<String?> symptoms = const Value.absent(),
     Value<String?> dosage = const Value.absent(),
     Value<String?> doctorName = const Value.absent(),
-    Value<String?> notes = const Value.absent(),
-    DateTime? expiryDate,
     Value<String?> prescriptionImage = const Value.absent(),
+    Value<DateTime?> expiryDate = const Value.absent(),
+    Value<String?> brand = const Value.absent(),
+    Value<String?> mrp = const Value.absent(),
+    Value<String?> batch = const Value.absent(),
+    Value<String?> manufacturer = const Value.absent(),
+    Value<String?> extraData = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) => Medicine(
     id: id ?? this.id,
     name: name ?? this.name,
-    purpose: purpose.present ? purpose.value : this.purpose,
+    symptoms: symptoms.present ? symptoms.value : this.symptoms,
     dosage: dosage.present ? dosage.value : this.dosage,
     doctorName: doctorName.present ? doctorName.value : this.doctorName,
-    notes: notes.present ? notes.value : this.notes,
-    expiryDate: expiryDate ?? this.expiryDate,
     prescriptionImage: prescriptionImage.present
         ? prescriptionImage.value
         : this.prescriptionImage,
+    expiryDate: expiryDate.present ? expiryDate.value : this.expiryDate,
+    brand: brand.present ? brand.value : this.brand,
+    mrp: mrp.present ? mrp.value : this.mrp,
+    batch: batch.present ? batch.value : this.batch,
+    manufacturer: manufacturer.present ? manufacturer.value : this.manufacturer,
+    extraData: extraData.present ? extraData.value : this.extraData,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
   );
   Medicine copyWithCompanion(MedicinesCompanion data) {
     return Medicine(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
-      purpose: data.purpose.present ? data.purpose.value : this.purpose,
+      symptoms: data.symptoms.present ? data.symptoms.value : this.symptoms,
       dosage: data.dosage.present ? data.dosage.value : this.dosage,
       doctorName: data.doctorName.present
           ? data.doctorName.value
           : this.doctorName,
-      notes: data.notes.present ? data.notes.value : this.notes,
-      expiryDate: data.expiryDate.present
-          ? data.expiryDate.value
-          : this.expiryDate,
       prescriptionImage: data.prescriptionImage.present
           ? data.prescriptionImage.value
           : this.prescriptionImage,
+      expiryDate: data.expiryDate.present
+          ? data.expiryDate.value
+          : this.expiryDate,
+      brand: data.brand.present ? data.brand.value : this.brand,
+      mrp: data.mrp.present ? data.mrp.value : this.mrp,
+      batch: data.batch.present ? data.batch.value : this.batch,
+      manufacturer: data.manufacturer.present
+          ? data.manufacturer.value
+          : this.manufacturer,
+      extraData: data.extraData.present ? data.extraData.value : this.extraData,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
 
@@ -1058,12 +1584,18 @@ class Medicine extends DataClass implements Insertable<Medicine> {
     return (StringBuffer('Medicine(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('purpose: $purpose, ')
+          ..write('symptoms: $symptoms, ')
           ..write('dosage: $dosage, ')
           ..write('doctorName: $doctorName, ')
-          ..write('notes: $notes, ')
+          ..write('prescriptionImage: $prescriptionImage, ')
           ..write('expiryDate: $expiryDate, ')
-          ..write('prescriptionImage: $prescriptionImage')
+          ..write('brand: $brand, ')
+          ..write('mrp: $mrp, ')
+          ..write('batch: $batch, ')
+          ..write('manufacturer: $manufacturer, ')
+          ..write('extraData: $extraData, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
@@ -1072,12 +1604,18 @@ class Medicine extends DataClass implements Insertable<Medicine> {
   int get hashCode => Object.hash(
     id,
     name,
-    purpose,
+    symptoms,
     dosage,
     doctorName,
-    notes,
-    expiryDate,
     prescriptionImage,
+    expiryDate,
+    brand,
+    mrp,
+    batch,
+    manufacturer,
+    extraData,
+    createdAt,
+    updatedAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -1085,85 +1623,132 @@ class Medicine extends DataClass implements Insertable<Medicine> {
       (other is Medicine &&
           other.id == this.id &&
           other.name == this.name &&
-          other.purpose == this.purpose &&
+          other.symptoms == this.symptoms &&
           other.dosage == this.dosage &&
           other.doctorName == this.doctorName &&
-          other.notes == this.notes &&
+          other.prescriptionImage == this.prescriptionImage &&
           other.expiryDate == this.expiryDate &&
-          other.prescriptionImage == this.prescriptionImage);
+          other.brand == this.brand &&
+          other.mrp == this.mrp &&
+          other.batch == this.batch &&
+          other.manufacturer == this.manufacturer &&
+          other.extraData == this.extraData &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
 }
 
 class MedicinesCompanion extends UpdateCompanion<Medicine> {
   final Value<int> id;
   final Value<String> name;
-  final Value<String?> purpose;
+  final Value<String?> symptoms;
   final Value<String?> dosage;
   final Value<String?> doctorName;
-  final Value<String?> notes;
-  final Value<DateTime> expiryDate;
   final Value<String?> prescriptionImage;
+  final Value<DateTime?> expiryDate;
+  final Value<String?> brand;
+  final Value<String?> mrp;
+  final Value<String?> batch;
+  final Value<String?> manufacturer;
+  final Value<String?> extraData;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
   const MedicinesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
-    this.purpose = const Value.absent(),
+    this.symptoms = const Value.absent(),
     this.dosage = const Value.absent(),
     this.doctorName = const Value.absent(),
-    this.notes = const Value.absent(),
-    this.expiryDate = const Value.absent(),
     this.prescriptionImage = const Value.absent(),
+    this.expiryDate = const Value.absent(),
+    this.brand = const Value.absent(),
+    this.mrp = const Value.absent(),
+    this.batch = const Value.absent(),
+    this.manufacturer = const Value.absent(),
+    this.extraData = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
   });
   MedicinesCompanion.insert({
     this.id = const Value.absent(),
     required String name,
-    this.purpose = const Value.absent(),
+    this.symptoms = const Value.absent(),
     this.dosage = const Value.absent(),
     this.doctorName = const Value.absent(),
-    this.notes = const Value.absent(),
-    required DateTime expiryDate,
     this.prescriptionImage = const Value.absent(),
-  }) : name = Value(name),
-       expiryDate = Value(expiryDate);
+    this.expiryDate = const Value.absent(),
+    this.brand = const Value.absent(),
+    this.mrp = const Value.absent(),
+    this.batch = const Value.absent(),
+    this.manufacturer = const Value.absent(),
+    this.extraData = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  }) : name = Value(name);
   static Insertable<Medicine> custom({
     Expression<int>? id,
     Expression<String>? name,
-    Expression<String>? purpose,
+    Expression<String>? symptoms,
     Expression<String>? dosage,
     Expression<String>? doctorName,
-    Expression<String>? notes,
-    Expression<DateTime>? expiryDate,
     Expression<String>? prescriptionImage,
+    Expression<DateTime>? expiryDate,
+    Expression<String>? brand,
+    Expression<String>? mrp,
+    Expression<String>? batch,
+    Expression<String>? manufacturer,
+    Expression<String>? extraData,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
-      if (purpose != null) 'purpose': purpose,
+      if (symptoms != null) 'symptoms': symptoms,
       if (dosage != null) 'dosage': dosage,
       if (doctorName != null) 'doctor_name': doctorName,
-      if (notes != null) 'notes': notes,
-      if (expiryDate != null) 'expiry_date': expiryDate,
       if (prescriptionImage != null) 'prescription_image': prescriptionImage,
+      if (expiryDate != null) 'expiry_date': expiryDate,
+      if (brand != null) 'brand': brand,
+      if (mrp != null) 'mrp': mrp,
+      if (batch != null) 'batch': batch,
+      if (manufacturer != null) 'manufacturer': manufacturer,
+      if (extraData != null) 'extra_data': extraData,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
     });
   }
 
   MedicinesCompanion copyWith({
     Value<int>? id,
     Value<String>? name,
-    Value<String?>? purpose,
+    Value<String?>? symptoms,
     Value<String?>? dosage,
     Value<String?>? doctorName,
-    Value<String?>? notes,
-    Value<DateTime>? expiryDate,
     Value<String?>? prescriptionImage,
+    Value<DateTime?>? expiryDate,
+    Value<String?>? brand,
+    Value<String?>? mrp,
+    Value<String?>? batch,
+    Value<String?>? manufacturer,
+    Value<String?>? extraData,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
   }) {
     return MedicinesCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
-      purpose: purpose ?? this.purpose,
+      symptoms: symptoms ?? this.symptoms,
       dosage: dosage ?? this.dosage,
       doctorName: doctorName ?? this.doctorName,
-      notes: notes ?? this.notes,
-      expiryDate: expiryDate ?? this.expiryDate,
       prescriptionImage: prescriptionImage ?? this.prescriptionImage,
+      expiryDate: expiryDate ?? this.expiryDate,
+      brand: brand ?? this.brand,
+      mrp: mrp ?? this.mrp,
+      batch: batch ?? this.batch,
+      manufacturer: manufacturer ?? this.manufacturer,
+      extraData: extraData ?? this.extraData,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 
@@ -1176,8 +1761,8 @@ class MedicinesCompanion extends UpdateCompanion<Medicine> {
     if (name.present) {
       map['name'] = Variable<String>(name.value);
     }
-    if (purpose.present) {
-      map['purpose'] = Variable<String>(purpose.value);
+    if (symptoms.present) {
+      map['symptoms'] = Variable<String>(symptoms.value);
     }
     if (dosage.present) {
       map['dosage'] = Variable<String>(dosage.value);
@@ -1185,14 +1770,32 @@ class MedicinesCompanion extends UpdateCompanion<Medicine> {
     if (doctorName.present) {
       map['doctor_name'] = Variable<String>(doctorName.value);
     }
-    if (notes.present) {
-      map['notes'] = Variable<String>(notes.value);
+    if (prescriptionImage.present) {
+      map['prescription_image'] = Variable<String>(prescriptionImage.value);
     }
     if (expiryDate.present) {
       map['expiry_date'] = Variable<DateTime>(expiryDate.value);
     }
-    if (prescriptionImage.present) {
-      map['prescription_image'] = Variable<String>(prescriptionImage.value);
+    if (brand.present) {
+      map['brand'] = Variable<String>(brand.value);
+    }
+    if (mrp.present) {
+      map['mrp'] = Variable<String>(mrp.value);
+    }
+    if (batch.present) {
+      map['batch'] = Variable<String>(batch.value);
+    }
+    if (manufacturer.present) {
+      map['manufacturer'] = Variable<String>(manufacturer.value);
+    }
+    if (extraData.present) {
+      map['extra_data'] = Variable<String>(extraData.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
     return map;
   }
@@ -1202,12 +1805,18 @@ class MedicinesCompanion extends UpdateCompanion<Medicine> {
     return (StringBuffer('MedicinesCompanion(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('purpose: $purpose, ')
+          ..write('symptoms: $symptoms, ')
           ..write('dosage: $dosage, ')
           ..write('doctorName: $doctorName, ')
-          ..write('notes: $notes, ')
+          ..write('prescriptionImage: $prescriptionImage, ')
           ..write('expiryDate: $expiryDate, ')
-          ..write('prescriptionImage: $prescriptionImage')
+          ..write('brand: $brand, ')
+          ..write('mrp: $mrp, ')
+          ..write('batch: $batch, ')
+          ..write('manufacturer: $manufacturer, ')
+          ..write('extraData: $extraData, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
@@ -1234,16 +1843,28 @@ typedef $$ProductsTableCreateCompanionBuilder =
     ProductsCompanion Function({
       Value<int> id,
       required String name,
-      Value<String?> barcode,
       Value<String?> brand,
+      Value<String?> category,
+      Value<String?> quantity,
+      Value<String?> ingredients,
+      Value<String?> notes,
+      Value<String?> imagePath,
+      Value<DateTime?> expiryDate,
+      Value<DateTime?> manufacturingDate,
       Value<DateTime> createdAt,
     });
 typedef $$ProductsTableUpdateCompanionBuilder =
     ProductsCompanion Function({
       Value<int> id,
       Value<String> name,
-      Value<String?> barcode,
       Value<String?> brand,
+      Value<String?> category,
+      Value<String?> quantity,
+      Value<String?> ingredients,
+      Value<String?> notes,
+      Value<String?> imagePath,
+      Value<DateTime?> expiryDate,
+      Value<DateTime?> manufacturingDate,
       Value<DateTime> createdAt,
     });
 
@@ -1289,13 +1910,43 @@ class $$ProductsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get barcode => $composableBuilder(
-    column: $table.barcode,
+  ColumnFilters<String> get brand => $composableBuilder(
+    column: $table.brand,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get brand => $composableBuilder(
-    column: $table.brand,
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get quantity => $composableBuilder(
+    column: $table.quantity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ingredients => $composableBuilder(
+    column: $table.ingredients,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get imagePath => $composableBuilder(
+    column: $table.imagePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get manufacturingDate => $composableBuilder(
+    column: $table.manufacturingDate,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1349,13 +2000,43 @@ class $$ProductsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get barcode => $composableBuilder(
-    column: $table.barcode,
+  ColumnOrderings<String> get brand => $composableBuilder(
+    column: $table.brand,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get brand => $composableBuilder(
-    column: $table.brand,
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get quantity => $composableBuilder(
+    column: $table.quantity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ingredients => $composableBuilder(
+    column: $table.ingredients,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get imagePath => $composableBuilder(
+    column: $table.imagePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get manufacturingDate => $composableBuilder(
+    column: $table.manufacturingDate,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -1380,11 +2061,35 @@ class $$ProductsTableAnnotationComposer
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get barcode =>
-      $composableBuilder(column: $table.barcode, builder: (column) => column);
-
   GeneratedColumn<String> get brand =>
       $composableBuilder(column: $table.brand, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  GeneratedColumn<String> get ingredients => $composableBuilder(
+    column: $table.ingredients,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get imagePath =>
+      $composableBuilder(column: $table.imagePath, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get manufacturingDate => $composableBuilder(
+    column: $table.manufacturingDate,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -1445,28 +2150,52 @@ class $$ProductsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
-                Value<String?> barcode = const Value.absent(),
                 Value<String?> brand = const Value.absent(),
+                Value<String?> category = const Value.absent(),
+                Value<String?> quantity = const Value.absent(),
+                Value<String?> ingredients = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> imagePath = const Value.absent(),
+                Value<DateTime?> expiryDate = const Value.absent(),
+                Value<DateTime?> manufacturingDate = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => ProductsCompanion(
                 id: id,
                 name: name,
-                barcode: barcode,
                 brand: brand,
+                category: category,
+                quantity: quantity,
+                ingredients: ingredients,
+                notes: notes,
+                imagePath: imagePath,
+                expiryDate: expiryDate,
+                manufacturingDate: manufacturingDate,
                 createdAt: createdAt,
               ),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 required String name,
-                Value<String?> barcode = const Value.absent(),
                 Value<String?> brand = const Value.absent(),
+                Value<String?> category = const Value.absent(),
+                Value<String?> quantity = const Value.absent(),
+                Value<String?> ingredients = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> imagePath = const Value.absent(),
+                Value<DateTime?> expiryDate = const Value.absent(),
+                Value<DateTime?> manufacturingDate = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
               }) => ProductsCompanion.insert(
                 id: id,
                 name: name,
-                barcode: barcode,
                 brand: brand,
+                category: category,
+                quantity: quantity,
+                ingredients: ingredients,
+                notes: notes,
+                imagePath: imagePath,
+                expiryDate: expiryDate,
+                manufacturingDate: manufacturingDate,
                 createdAt: createdAt,
               ),
           withReferenceMapper: (p0) => p0
@@ -1843,23 +2572,35 @@ typedef $$MedicinesTableCreateCompanionBuilder =
     MedicinesCompanion Function({
       Value<int> id,
       required String name,
-      Value<String?> purpose,
+      Value<String?> symptoms,
       Value<String?> dosage,
       Value<String?> doctorName,
-      Value<String?> notes,
-      required DateTime expiryDate,
       Value<String?> prescriptionImage,
+      Value<DateTime?> expiryDate,
+      Value<String?> brand,
+      Value<String?> mrp,
+      Value<String?> batch,
+      Value<String?> manufacturer,
+      Value<String?> extraData,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
     });
 typedef $$MedicinesTableUpdateCompanionBuilder =
     MedicinesCompanion Function({
       Value<int> id,
       Value<String> name,
-      Value<String?> purpose,
+      Value<String?> symptoms,
       Value<String?> dosage,
       Value<String?> doctorName,
-      Value<String?> notes,
-      Value<DateTime> expiryDate,
       Value<String?> prescriptionImage,
+      Value<DateTime?> expiryDate,
+      Value<String?> brand,
+      Value<String?> mrp,
+      Value<String?> batch,
+      Value<String?> manufacturer,
+      Value<String?> extraData,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
     });
 
 class $$MedicinesTableFilterComposer
@@ -1881,8 +2622,8 @@ class $$MedicinesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get purpose => $composableBuilder(
-    column: $table.purpose,
+  ColumnFilters<String> get symptoms => $composableBuilder(
+    column: $table.symptoms,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1896,8 +2637,8 @@ class $$MedicinesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get notes => $composableBuilder(
-    column: $table.notes,
+  ColumnFilters<String> get prescriptionImage => $composableBuilder(
+    column: $table.prescriptionImage,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1906,8 +2647,38 @@ class $$MedicinesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get prescriptionImage => $composableBuilder(
-    column: $table.prescriptionImage,
+  ColumnFilters<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mrp => $composableBuilder(
+    column: $table.mrp,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get batch => $composableBuilder(
+    column: $table.batch,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get manufacturer => $composableBuilder(
+    column: $table.manufacturer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get extraData => $composableBuilder(
+    column: $table.extraData,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1931,8 +2702,8 @@ class $$MedicinesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get purpose => $composableBuilder(
-    column: $table.purpose,
+  ColumnOrderings<String> get symptoms => $composableBuilder(
+    column: $table.symptoms,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -1946,8 +2717,8 @@ class $$MedicinesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get notes => $composableBuilder(
-    column: $table.notes,
+  ColumnOrderings<String> get prescriptionImage => $composableBuilder(
+    column: $table.prescriptionImage,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -1956,8 +2727,38 @@ class $$MedicinesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get prescriptionImage => $composableBuilder(
-    column: $table.prescriptionImage,
+  ColumnOrderings<String> get brand => $composableBuilder(
+    column: $table.brand,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mrp => $composableBuilder(
+    column: $table.mrp,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get batch => $composableBuilder(
+    column: $table.batch,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get manufacturer => $composableBuilder(
+    column: $table.manufacturer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get extraData => $composableBuilder(
+    column: $table.extraData,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -1977,8 +2778,8 @@ class $$MedicinesTableAnnotationComposer
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get purpose =>
-      $composableBuilder(column: $table.purpose, builder: (column) => column);
+  GeneratedColumn<String> get symptoms =>
+      $composableBuilder(column: $table.symptoms, builder: (column) => column);
 
   GeneratedColumn<String> get dosage =>
       $composableBuilder(column: $table.dosage, builder: (column) => column);
@@ -1988,18 +2789,38 @@ class $$MedicinesTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get notes =>
-      $composableBuilder(column: $table.notes, builder: (column) => column);
+  GeneratedColumn<String> get prescriptionImage => $composableBuilder(
+    column: $table.prescriptionImage,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get expiryDate => $composableBuilder(
     column: $table.expiryDate,
     builder: (column) => column,
   );
 
-  GeneratedColumn<String> get prescriptionImage => $composableBuilder(
-    column: $table.prescriptionImage,
+  GeneratedColumn<String> get brand =>
+      $composableBuilder(column: $table.brand, builder: (column) => column);
+
+  GeneratedColumn<String> get mrp =>
+      $composableBuilder(column: $table.mrp, builder: (column) => column);
+
+  GeneratedColumn<String> get batch =>
+      $composableBuilder(column: $table.batch, builder: (column) => column);
+
+  GeneratedColumn<String> get manufacturer => $composableBuilder(
+    column: $table.manufacturer,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get extraData =>
+      $composableBuilder(column: $table.extraData, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
 class $$MedicinesTableTableManager
@@ -2032,41 +2853,65 @@ class $$MedicinesTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
-                Value<String?> purpose = const Value.absent(),
+                Value<String?> symptoms = const Value.absent(),
                 Value<String?> dosage = const Value.absent(),
                 Value<String?> doctorName = const Value.absent(),
-                Value<String?> notes = const Value.absent(),
-                Value<DateTime> expiryDate = const Value.absent(),
                 Value<String?> prescriptionImage = const Value.absent(),
+                Value<DateTime?> expiryDate = const Value.absent(),
+                Value<String?> brand = const Value.absent(),
+                Value<String?> mrp = const Value.absent(),
+                Value<String?> batch = const Value.absent(),
+                Value<String?> manufacturer = const Value.absent(),
+                Value<String?> extraData = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
               }) => MedicinesCompanion(
                 id: id,
                 name: name,
-                purpose: purpose,
+                symptoms: symptoms,
                 dosage: dosage,
                 doctorName: doctorName,
-                notes: notes,
-                expiryDate: expiryDate,
                 prescriptionImage: prescriptionImage,
+                expiryDate: expiryDate,
+                brand: brand,
+                mrp: mrp,
+                batch: batch,
+                manufacturer: manufacturer,
+                extraData: extraData,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
               ),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 required String name,
-                Value<String?> purpose = const Value.absent(),
+                Value<String?> symptoms = const Value.absent(),
                 Value<String?> dosage = const Value.absent(),
                 Value<String?> doctorName = const Value.absent(),
-                Value<String?> notes = const Value.absent(),
-                required DateTime expiryDate,
                 Value<String?> prescriptionImage = const Value.absent(),
+                Value<DateTime?> expiryDate = const Value.absent(),
+                Value<String?> brand = const Value.absent(),
+                Value<String?> mrp = const Value.absent(),
+                Value<String?> batch = const Value.absent(),
+                Value<String?> manufacturer = const Value.absent(),
+                Value<String?> extraData = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
               }) => MedicinesCompanion.insert(
                 id: id,
                 name: name,
-                purpose: purpose,
+                symptoms: symptoms,
                 dosage: dosage,
                 doctorName: doctorName,
-                notes: notes,
-                expiryDate: expiryDate,
                 prescriptionImage: prescriptionImage,
+                expiryDate: expiryDate,
+                brand: brand,
+                mrp: mrp,
+                batch: batch,
+                manufacturer: manufacturer,
+                extraData: extraData,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
               ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
